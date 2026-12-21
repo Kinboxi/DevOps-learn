@@ -2,19 +2,33 @@
 
 Кожна `job` запускається на чистій віртуальній машині (Runner) з порожньою робочою папкою.
 
-## Основні ключі
+## Основні ключі workflow
 
 ```text
-on:                        — коли запускається workflow (push, pull_request, workflow_dispatch, schedule)
-needs:                     — порядок залежності між jobs
-if:                        — умова запуску job або step
-permissions: {}            — нуль прав (коли checkout не потрібен)
-permissions: { contents: read } — тільки читання коду репозиторію
-uses: actions/checkout@v6.0.2   — завантажити код у workspace (діє на всю job)
-persist-credentials: false — видалити GitHub-токен після checkout (безпека)
-fetch-depth: 0             — завантажити всю історію Git (дефолт 1)
+name:                      — назва workflow у вкладці Actions
+on:                        — коли запускається workflow (тригер)
+permissions:               — права GitHub-токена ({} або { contents: read })
+jobs:                      — список задач (кожна на окремому раннері)
+runs-on: ubuntu-24.04      — ОС віртуальної машини (раннера)
+steps:                     — кроки всередині job (виконуються по черзі)
+uses: / with:              — виклик готового action і його параметри
+env:                       — змінні середовища для кроку
+run:                       — bash-команди (| для кількох рядків)
+needs: / if:               — залежність між jobs / умова запуску
+```
+
+## Тригери та checkout
+
+```text
+push                       — запуск при пуші в указані гілки
+pull_request               — запуск при відкритті/оновленні PR у цільову гілку
+workflow_dispatch          — ручний запуск кнопкою Run workflow
+schedule                   — запуск за розкладом (cron у UTC)
 branches: [main]           — фільтр гілки (для PR це цільова гілка)
 paths: ['app/**']          — запуск тільки якщо змінилися файли за цим шляхом
+actions/checkout@v6.0.2    — завантажити код у workspace (діє на всю job)
+persist-credentials: false — видалити GitHub-токен після checkout (безпека)
+fetch-depth: 0             — завантажити всю історію Git (дефолт 1)
 ```
 
 `branches` і `paths` працюють разом через «І». `workflow_dispatch` і `schedule` з'являються лише після мерджу файлу в `main`.
