@@ -11,7 +11,8 @@
 | [Basics](Basics/Commands.md) | Механіка CI/CD, 3 машини, exit codes та `pipefail` |
 | [Git](Git/Commands.md) | 4 зони, гілки, PR (`refs/pull/N/merge`), `git show` та `git revert` |
 | [YAML & actionlint](YAML/Commands.md) | Правила YAML, пастки, 3 рівні помилок та локальна перевірка |
-| [GitHub Actions](GitHub-Actions/Commands.md) | Runner, `checkout`, `permissions`, `test -f/-s`, тригери та `workflow_dispatch` |
+| [Runner & Checkout](GitHub-Actions/Runner-Checkout.md) | Runner, `actions/checkout`, `permissions`, `test -f/-s` і діагностика |
+| [Triggers & Dispatch](GitHub-Actions/Triggers.md) | `on`/`needs`/`if`, тригери, `branches`/`paths`, `workflow_dispatch` і `env:` |
 
 ## Правила оформлення
 
