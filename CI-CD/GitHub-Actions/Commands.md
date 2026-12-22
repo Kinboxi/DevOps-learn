@@ -81,3 +81,18 @@ jobs:
 ```
 
 `${{ inputs.<name> }}` завжди передавай у `run:` через блок `env:`, а не напряму в команду.
+
+## Граф, `concurrency` та змінні
+
+```text
+needs: [a, b]              — чекати jobs a і b (впала хоч одна -> skipped)
+if: always()               — виконати job навіть при падінні (для summary, не для deploy!)
+needs.<job>.result         — статус залежної job (success, failure, cancelled, skipped)
+timeout-minutes: 5         — жорсткий ліміт часу для job
+concurrency:               — одна черга на групу (group: ${{ github.workflow }}-${{ github.ref }})
+cancel-in-progress: true   — скасувати старий запуск PR (для production строго false!)
+>> "$GITHUB_ENV"           — передати змінну у наступні кроки тієї самої job
+>> "$GITHUB_OUTPUT"        — передати значення з кроку (id) -> job outputs: -> needs.<job>.outputs
+```
+
+`env:` перекривається зверху вниз: workflow → job → step (перемагає найближчий до `run:`).
