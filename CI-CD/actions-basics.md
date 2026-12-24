@@ -1,48 +1,60 @@
 # GitHub Actions: Основи
 
-Кожна `job` запускається на чистій віртуальній машині (Runner) з порожньою робочою папкою.
+GitHub Actions автоматично запускає твої перевірки, збірки чи скрипти при кожній події в репозиторії. Кожна `job` працює на чистій тимчасовій віртуальній машині (**Runner**).
 
-## Основні ключі та тригери
+## Структура workflow
 
-```text
-name:                      — назва workflow у вкладці Actions
-on:                        — тригер запуску workflow
-permissions:               — права GitHub-токена ({} або { contents: read })
-jobs:                      — список задач (кожна на окремому раннері)
-runs-on: ubuntu-24.04      — ОС раннера
-steps:                     — кроки всередині job (виконуються по черзі)
-uses: / with:              — виклик готового action і його параметри
-run:                       — bash-команди (| для кількох рядків)
-push / pull_request        — запуск при пуші або оновленні PR
-workflow_dispatch          — ручний запуск кнопкою Run workflow
-schedule                   — запуск за розкладом (cron у UTC)
-branches: [main]           — фільтр гілки (для PR це цільова гілка)
-paths: ['app/**']          — фільтр шляхів файлів
-actions/checkout@v6.0.2    — завантажити код у workspace
-persist-credentials: false — видалити GitHub-токен після checkout
-fetch-depth: 0             — завантажити всю історію Git (дефолт 1)
-```
+| Ключ | Навіщо потрібен |
+| --- | --- |
+| `name:` | Назва workflow у вкладці **Actions** |
+| `on:` | Коли запускати workflow (тригер) |
+| `permissions:` | Права GitHub-токена (найменші потрібні, напр. `contents: read`) |
+| `jobs:` | Список задач (кожна стартує на окремому раннері) |
+| `runs-on:` | ОС раннера (напр. `ubuntu-24.04`) |
+| `steps:` | Кроки всередині `job` (виконуються по черзі) |
+| `uses:` / `with:` | Готовий action і його налаштування |
+| `run:` | Звичайні bash-команди (`|` — для кількох рядків) |
 
-## Приклад
+## Основні тригери (`on:`)
+
+| Тригер | Коли спрацьовує |
+| --- | --- |
+| `push` | Коли пушиш у вказану гілку |
+| `pull_request` | Коли відкриваєш або оновлюєш PR у цільову гілку |
+| `workflow_dispatch` | Ручний запуск кнопкою **Run workflow** |
+| `schedule` | За розкладом (`cron` у UTC) |
+
+Фільтри всередині тригера:
+- `branches: [main]` — лише для гілки `main` (у PR це **цільова** гілка).
+- `paths: ['app/**']` — лише якщо змінились файли у вказаній папці.
+- `branches` і `paths` разом працюють через **«І»**.
+
+## Повний приклад із поясненням кожного рядка
 
 ```yaml
-on:
-  pull_request:
-    branches: [main]
+name: CI                                # Назва у вкладці Actions
 
-permissions:
-  contents: read
+on:                                     # Коли запускати:
+  pull_request:                         # при відкритті або оновленні PR
+    branches: [main]                    # тільки якщо PR іде в гілку main
 
-jobs:
-  check:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6.0.2
-        with:
-          persist-credentials: false
-      - run: |
-          git rev-parse --short HEAD
-          test -s notes.txt
+permissions:                            # Мінімальні права токена
+  contents: read                        # тільки читати код репозиторію
+
+jobs:                                   # Усі задачі workflow
+  check:                                # Назва першої задачі
+    runs-on: ubuntu-24.04               # Запустити на чистій Ubuntu 24.04
+    steps:                              # Кроки виконуються зверху вниз
+      - name: Завантажити код           # Назва кроку в логах
+        uses: actions/checkout@v6.0.2   # Готовий action: стягнути репозиторій
+        with:                           # Параметри для checkout:
+          persist-credentials: false    # прибрати токен після скачування (безпека)
+          fetch-depth: 1                # лише останній коміт (0 — уся історія)
+
+      - name: Перевірити файли          # Другий крок
+        run: |                          # Кілька bash-команд підряд
+          git rev-parse --short HEAD    # показати короткий SHA поточного коміту
+          test -s README.md             # перевірити, що файл існує і не порожній
 ```
 
-`branches` і `paths` працюють разом через «І». `workflow_dispatch` і `schedule` з'являються лише після мерджу файлу в `main`.
+`workflow_dispatch` і `schedule` з'являються у вкладці **Actions** лише після того, як файл workflow уже потрапив у гілку `main`.
