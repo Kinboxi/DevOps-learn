@@ -6,7 +6,7 @@
 
 | Розділ | Вміст |
 | --- | --- |
-| [CI/CD](CI-CD/) | Короткі нотатки з курсу CI/CD |
+| [CI/CD](CI-CD/README.md) | Короткі нотатки з курсу CI/CD |
 | [Docker](Docker/README.md) | Compose, Network, Volumes і multi-stage builds |
 | [Linux](Linux/) | Системні нотатки та TLS |
 | [Network](Network/) | Мережеві схеми та матеріали |

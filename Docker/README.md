@@ -6,11 +6,11 @@
 
 | Розділ | Опис |
 | --- | --- |
-| [Dockerfile](Dockerfile/Commands.md) | Інструкції, збірка та запуск образів |
-| [Docker Compose](Compose/Commands.md) | Керування сервісами |
-| [Docker Network](Network/Commands.md) | Керування мережами |
-| [Docker Volumes](Volumes/Commands.md) | Збереження даних |
-| [Multi-stage builds](Multi-stage-build/) | Приклади multi-stage Dockerfile |
+| [Dockerfile](dockerfile.md) | Інструкції, збірка та запуск образів |
+| [Docker Compose](compose.md) | Керування сервісами |
+| [Docker Network](network.md) | Керування мережами |
+| [Docker Volumes](volumes.md) | Збереження даних |
+| [Multi-stage builds](multi-stage-build/) | Приклади multi-stage Dockerfile |
 
 ## Правила оформлення
 

@@ -8,10 +8,10 @@
 
 | Розділ | Опис |
 | --- | --- |
-| [Basics](Basics/Commands.md) | Механіка CI/CD, 3 машини, exit codes та `pipefail` |
-| [Git](Git/Commands.md) | 4 зони, гілки, PR (`refs/pull/N/merge`), `git show` та `git revert` |
-| [YAML & actionlint](YAML/Commands.md) | Правила YAML, пастки, 3 рівні помилок та локальна перевірка |
-| [GitHub Actions](GitHub-Actions/Commands.md) | Runner, `checkout`, `permissions`, тригери та `workflow_dispatch` |
+| [Basics](basics.md) | Механіка CI/CD, 3 машини, exit codes та `pipefail` |
+| [Git](git.md) | 4 зони, гілки, PR (`refs/pull/N/merge`), `git show` та `git revert` |
+| [YAML & actionlint](yaml.md) | Правила YAML, пастки, 3 рівні помилок та локальна перевірка |
+| [GitHub Actions](github-actions.md) | Runner, `checkout`, `permissions`, тригери та `workflow_dispatch` |
 
 ## Правила оформлення
 
