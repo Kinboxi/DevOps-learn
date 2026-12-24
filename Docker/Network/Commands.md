@@ -1,11 +1,23 @@
-# COMMAND DOCKER NETWROK
+# Docker Network
 
-- docker network **ls**                               - watch all networks
-- docker network **create** "name"                    - create the network
-- docker network **rm** "network"                     - delete the network
-- docker network **connect** "network" "container"    - connect network to container
-- docker network **disconnect** "network" "container" - connect network to container
-- docker **inspect** "container"                      - watch container network
+Docker networks забезпечують взаємодію контейнерів між собою.
 
-SO EASY
+## Основні команди
+
+```text
+docker network ls                                — показати всі мережі
+docker network create <network>                 — створити мережу
+docker network rm <network>                    — видалити мережу
+docker network inspect <network>               — переглянути інформацію
+docker network connect <network> <container>   — під'єднати контейнер
+docker network disconnect <network> <container> — від'єднати контейнер
+```
+
+## Запуск контейнера в мережі
+
+```bash
+docker run --network <network> -d nginx
+```
+
+Перед використанням `--network` переконайся, що мережа вже існує: `docker network ls`.
 
