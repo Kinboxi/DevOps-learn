@@ -1,21 +1,20 @@
 # CI/CD
 
-Нотатки зібрані за темами курсу. Кожна сторінка має однакову структуру: короткий опис, команди/правила та приклади.
-
-![Шпаргалка Глави 1](01-CI-CD-Git-YAML.png)
+Нотатки зібрані за темами. Кожна сторінка має однакову структуру: опис, команди або ключі та приклад.
 
 ## Розділи
 
 | Розділ | Опис |
 | --- | --- |
-| [Basics](basics.md) | Механіка CI/CD, 3 машини, exit codes та `pipefail` |
-| [Git](git.md) | 4 зони, гілки, PR (`refs/pull/N/merge`), `git show` та `git revert` |
-| [YAML & actionlint](yaml.md) | Правила YAML, пастки, 3 рівні помилок та локальна перевірка |
-| [GitHub Actions](github-actions.md) | Runner, `checkout`, `permissions`, тригери та `workflow_dispatch` |
+| [Basics](basics.md) | 3 машини, коди виходу та `pipefail` |
+| [Git](git.md) | Команди, гілки, PR та цикл роботи |
+| [YAML & actionlint](yaml.md) | Правила YAML, пастки та перевірка |
+| [Actions Basics](actions-basics.md) | Ключі workflow, тригери та `checkout` |
+| [Actions Advanced](actions-advanced.md) | `workflow_dispatch`, `needs`, `concurrency` та змінні |
 
 ## Правила оформлення
 
 - змінні позначаються як `<name>`;
-- шпаргалки команд оформлюються у блоках `text` із коротким поясненням через `—`;
+- шпаргалки оформлюються у блоках `text` із поясненням через `—`;
 - робочі приклади оформлюються у блоках `bash` або `yaml`;
 - пояснення пишуться коротко, одразу після команди або прикладу.
